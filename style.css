@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap');
+:root { color-scheme: dark; --wine:#a64e43; --ivory:#e8d8c8; }
+* { box-sizing:border-box; }
+html,body { margin:0; width:100%; height:100%; background:#090605; color:var(--ivory); }
+body { font-family:Manrope,Arial,sans-serif; overflow:hidden; }
+button,input { font:inherit; }
+.game { position:relative; width:100vw; height:100vh; min-height:420px; overflow:hidden; background:#090605; isolation:isolate; }
+.art { position:absolute; inset:0; z-index:-3; background:url("assets/menu-bg.png") center center/contain no-repeat; background-color:#090605; transition:filter .15s ease; }
+.shade { position:absolute; inset:0; z-index:-2; background:rgba(0,0,0,0); pointer-events:none; transition:background .2s; }
+.hotspots { position:absolute; inset:0; }
+.hotspot { position:absolute; left:var(--x); top:var(--y); width:var(--w); height:var(--h); border:1px solid transparent; border-radius:8px; background:transparent; cursor:pointer; transition:.18s; }
+.hotspot:hover,.hotspot:focus-visible { outline:none; border-color:rgba(203,112,91,.9); background:rgba(105,35,29,.22); box-shadow:0 0 22px rgba(170,65,50,.22), inset 0 0 18px rgba(170,65,50,.12); }
+.overlay { position:absolute; inset:0; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(5,3,4,.56); backdrop-filter:blur(3px); }
+.overlay.open { display:flex; animation:fade .2s ease both; }
+@keyframes fade { from{opacity:0}to{opacity:1} }
+.panel { position:relative; width:min(560px,92vw); max-height:88vh; overflow:auto; padding:34px 38px 32px; border:1px solid rgba(190,111,91,.65); background:linear-gradient(145deg,rgba(23,12,12,.97),rgba(9,7,8,.97)); box-shadow:0 22px 80px #000; }
+.panel::before { content:""; position:absolute; inset:6px; border:1px solid rgba(190,111,91,.18); pointer-events:none; }
+.panel.wide { width:min(850px,94vw); }
+.panel h2 { margin:6px 0 25px; font:500 clamp(34px,5vw,48px)/1 "Cormorant Garamond",Georgia,serif; color:#f0dfd0; }
+.panel p { position:relative; color:#d0c0b4; font-size:13px; line-height:1.75; }
+.eyebrow { color:#b97869; font-size:10px; letter-spacing:.28em; }
+.close { position:absolute; z-index:2; top:15px; right:18px; border:0; background:none; color:#c8a99d; font-size:28px; cursor:pointer; }
+.close:hover { color:#fff; }
+.actions { display:flex; gap:12px; margin-top:26px; }
+.action { position:relative; flex:1; min-height:44px; padding:10px 16px; border:1px solid rgba(190,111,91,.45); background:rgba(25,15,15,.9); color:#e7d6c9; cursor:pointer; }
+.action:hover { background:rgba(94,39,33,.65); border-color:#c27666; }
+.action.primary { background:rgba(92,35,30,.75); border-color:#a95a4d; }
+.setting { position:relative; margin:0 0 22px; }
+.setting label { display:flex; justify-content:space-between; gap:12px; margin-bottom:9px; font-size:12px; color:#e0d1c5; }
+output { color:#c58b7e; font-variant-numeric:tabular-nums; }
+input[type=range] { width:100%; accent-color:#a85b50; cursor:pointer; }
+.switch-row { position:relative; display:flex; align-items:center; justify-content:space-between; padding:15px 0; border-top:1px solid rgba(190,111,91,.22); font-size:12px; cursor:pointer; }
+.switch-row input { position:absolute; opacity:0; }
+.switch { width:40px; height:21px; border:1px solid #806c64; border-radius:20px; position:relative; }
+.switch::after { content:""; position:absolute; top:3px; left:3px; width:13px; height:13px; border-radius:50%; background:#9e8d83; transition:.2s; }
+.switch-row input:checked + .switch { background:rgba(168,91,80,.25); border-color:#a85b50; }
+.switch-row input:checked + .switch::after { left:22px; background:#d7a095; }
+.apply { width:100%; margin-top:14px; }
+.slots { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.slot { min-height:72px; display:flex; align-items:center; gap:14px; padding:12px; text-align:left; color:#eadbd0; border:1px solid rgba(190,111,91,.27); background:rgba(255,255,255,.025); cursor:pointer; }
+.slot:hover { border-color:#b56b5c; background:rgba(105,35,29,.2); }
+.slot b { color:#c68b7c; font:24px "Cormorant Garamond",Georgia,serif; }
+.slot small { display:block; margin-top:3px; color:#95867d; font-size:10px; }
+.slot.auto { grid-column:1/-1; border-style:dashed; }
+.note { color:#a8978d!important; font-size:11px!important; }
+.about span { color:#a8978d; }
+.toast { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); padding:10px 16px; background:rgba(12,8,8,.94); border:1px solid rgba(190,111,91,.45); color:#d9c8bc; font-size:11px; opacity:0; pointer-events:none; transition:opacity .2s; }
+.toast.show { opacity:1; }
+@media(max-aspect-ratio: 1/1) {
+  .art { background-size:auto 100%; background-position:42% center; }
+  .hotspot { left:5.5%; width:39%; }
+  .hotspot:nth-child(1){top:38.7%}.hotspot:nth-child(2){top:47.2%}.hotspot:nth-child(3){top:55.7%}.hotspot:nth-child(4){top:64.2%}.hotspot:nth-child(5){top:72.7%}
+  .slots { grid-template-columns:1fr; }
+  .slot.auto { grid-column:auto; }
+}

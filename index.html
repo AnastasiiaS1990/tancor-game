@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100807">
+  <title>ТАНЦОР — главное меню</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game" id="game">
+    <div class="art" id="art"></div>
+    <div class="shade" id="shade"></div>
+
+    <!-- Прозрачные интерактивные зоны точно поверх кнопок на утверждённой картинке -->
+    <nav class="hotspots" aria-label="Главное меню">
+      <button class="hotspot" style="--x:6.05%;--y:39.2%;--w:23.8%;--h:6.9%" data-open="new-game" aria-label="Новая игра"></button>
+      <button class="hotspot" style="--x:6.05%;--y:47.7%;--w:23.8%;--h:6.9%" data-open="load" aria-label="Загрузки"></button>
+      <button class="hotspot" style="--x:6.05%;--y:56.2%;--w:23.8%;--h:6.9%" data-open="settings" aria-label="Настройки"></button>
+      <button class="hotspot" style="--x:6.05%;--y:64.6%;--w:23.8%;--h:6.9%" data-open="about" aria-label="Об игре"></button>
+      <button class="hotspot" style="--x:6.05%;--y:73.0%;--w:23.8%;--h:6.9%" id="exit-button" aria-label="Выход"></button>
+    </nav>
+
+    <section class="overlay" id="new-game" aria-hidden="true">
+      <div class="panel compact">
+        <button class="close" data-close aria-label="Закрыть">×</button>
+        <div class="eyebrow">НАЧАТЬ ИСТОРИЮ</div>
+        <h2>Новая игра</h2>
+        <p>Начать историю с самого начала?</p>
+        <div class="actions">
+          <button class="action primary" id="begin">Начать</button>
+          <button class="action" data-close>Назад</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="overlay" id="load" aria-hidden="true">
+      <div class="panel wide">
+        <button class="close" data-close aria-label="Закрыть">×</button>
+        <div class="eyebrow">СОХРАНЕНИЯ</div>
+        <h2>Загрузки</h2>
+        <div class="slots" id="slots"></div>
+        <p class="note">Здесь будут отображаться скриншоты сцен и номера сохранений. Автосохранение создаётся в начале каждой новой главы.</p>
+      </div>
+    </section>
+
+    <section class="overlay" id="settings" aria-hidden="true">
+      <div class="panel compact">
+        <button class="close" data-close aria-label="Закрыть">×</button>
+        <div class="eyebrow">ПАРАМЕТРЫ</div>
+        <h2>Настройки</h2>
+        <div class="setting">
+          <label for="brightness">Яркость <output id="brightness-out">100%</output></label>
+          <input id="brightness" type="range" min="50" max="130" value="100">
+        </div>
+        <div class="setting">
+          <label for="master">Общая громкость <output id="master-out">80%</output></label>
+          <input id="master" type="range" min="0" max="100" value="80">
+        </div>
+        <div class="setting">
+          <label for="music">Музыка <output id="music-out">70%</output></label>
+          <input id="music" type="range" min="0" max="100" value="70">
+        </div>
+        <div class="setting">
+          <label for="sfx">Звуковые эффекты <output id="sfx-out">80%</output></label>
+          <input id="sfx" type="range" min="0" max="100" value="80">
+        </div>
+        <label class="switch-row">Музыка включена
+          <input type="checkbox" id="music-enabled" checked>
+          <span class="switch"></span>
+        </label>
+        <button class="action primary apply" data-close>Готово</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="about" aria-hidden="true">
+      <div class="panel compact about">
+        <button class="close" data-close aria-label="Закрыть">×</button>
+        <div class="eyebrow">ИНФОРМАЦИЯ</div>
+        <h2>Об игре</h2>
+        <p><strong>«ТАНЦОР»</strong> — интерактивная фанатская игра по мотивам ИИ-сериала «Танцор» автора <strong>lost_stories12</strong> в TikTok.</p>
+        <p><span>Оригинальный сериал:</span> lost_stories12</p>
+        <p><span>Разработчик игры:</span> nkrmwwrai</p>
+        <p>Это фанатская интерпретация: сюжет, диалоги, события и отдельные детали могут отличаться от оригинала. Некоторые сцены и механики созданы специально для интерактивного формата.</p>
+        <p>Спасибо lost_stories12 за оригинальную историю, персонажей и вдохновение.</p>
+        <p class="note">Игра не является официальным продуктом автора сериала. Музыка и сторонние материалы будут указаны отдельно согласно их лицензиям.</p>
+      </div>
+    </section>
+
+    <section class="overlay" id="story" aria-hidden="true">
+      <div class="panel compact">
+        <div class="eyebrow">ПРОЛОГ</div>
+        <h2>Сюжет подключим следующим этапом</h2>
+        <p>Главный экран уже можно посмотреть и проверить. После утверждения интерфейса подключим первую сцену.</p>
+        <button class="action primary" data-close>Вернуться в меню</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
